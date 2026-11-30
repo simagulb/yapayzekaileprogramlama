@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı - CarryLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBrand: '#0f2d24',
+                        emeraldDark: '#081a14',
+                        copperBrand: '#d97736',
+                        copperLight: '#e6955c',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-emeraldDark/95 backdrop-blur border-b border-emerald-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-copperBrand flex items-center justify-center text-white shadow-lg shadow-copperBrand/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-briefcase text-xl"></i>
+                </div>
+                <span class="text-2xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-copperBrand transition">Ana Sayfa</a>
+                <a href="index.html#katalog" class="text-gray-300 hover:text-copperBrand transition">Katalog</a>
+                <a href="contact.html" class="text-gray-300 hover:text-copperBrand transition">İletişim & SSS</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#" class="relative p-2.5 rounded-xl bg-emeraldBrand border border-emerald-800 text-gray-200 hover:text-copperBrand transition flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="hidden sm:inline text-sm font-semibold">Sepetim</span>
+                    <span id="sepet-sayac" class="absolute -top-2 -right-2 bg-copperBrand text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- İÇERİK -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Geri Dön Butonu -->
+            <div class="mb-8">
+                <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-gray-400 hover:text-copperBrand transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kataloğa Geri Dön
+                </a>
+            </div>
+
+            <!-- Ürün Bulunamadı Durumu -->
+            <div id="urun-bulunamadi" class="hidden text-center py-24 bg-emeraldDark/40 rounded-3xl border border-emerald-900/40">
+                <i class="fa-solid fa-triangle-exclamation text-6xl text-copperBrand mb-4"></i>
+                <h2 class="text-2xl font-black text-white">Ürün Bulunamadı!</h2>
+                <p class="text-gray-400 mt-2 mb-6">Aradığınız ürün sistemde mevcut değil veya kaldırılmış.</p>
+                <a href="index.html" class="px-6 py-3 rounded-xl bg-copperBrand text-white font-bold hover:bg-copperLight transition">
+                    Ana Sayfaya Dön
+                </a>
+            </div>
+
+            <!-- Ürün Detay Konteynerı -->
+            <div id="urun-detay-wrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Görsel Alanı -->
+                <div class="bg-emeraldDark/60 border border-emerald-900/60 rounded-3xl overflow-hidden p-4 relative aspect-[4/3] flex items-center justify-center">
+                    <img id="detay-gorsel" src="" alt="" class="w-full h-full object-cover rounded-2xl">
+                    <div id="detay-etiket" class="absolute top-8 left-8"></div>
+                </div>
+
+                <!-- Bilgi Alanı -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span id="detay-kategori" class="text-sm font-semibold text-copperBrand uppercase tracking-wider"></span>
+                        <h1 id="detay-ad" class="text-3xl sm:text-4xl font-black text-white mt-2"></h1>
+                        
+                        <div class="flex items-center gap-4 mt-4">
+                            <div class="flex items-center gap-1 text-amber-400 font-bold text-sm bg-amber-400/10 px-3 py-1 rounded-lg border border-amber-400/20">
+                                <i class="fa-solid fa-star"></i> <span id="detay-puan"></span>
+                            </div>
+                            <span id="detay-stok-durum" class="text-sm font-semibold"></span>
+                        </div>
+
+                        <div class="mt-6 flex items-baseline gap-4">
+                            <span id="detay-fiyat" class="text-3xl font-black text-white"></span>
+                            <span id="detay-eski-fiyat" class="text-lg text-gray-500 line-through"></span>
+                        </div>
+
+                        <p id="detay-aciklama" class="text-gray-300 mt-6 text-base leading-relaxed"></p>
+
+                        <!-- Özellikler Listesi -->
+                        <div class="mt-8">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Öne Çıkan Özellikler</h3>
+                            <ul id="detay-ozellikler" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
+                                <!-- JS ile doldurulacak -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Adet ve Sepete Ekleme Bölümü -->
+                    <div class="mt-10 pt-6 border-t border-emerald-900/50 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex items-center bg-gray-900 border border-emerald-900 rounded-xl overflow-hidden w-full sm:w-auto">
+                            <button onclick="adetAzalt()" class="px-4 py-3 text-gray-400 hover:text-white hover:bg-emeraldBrand transition">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <input type="number" id="adet-input" value="1" min="1" max="1" readonly class="w-16 text-center bg-transparent text-white font-bold focus:outline-none">
+                            <button onclick="adetArtir()" class="px-4 py-3 text-gray-400 hover:text-white hover:bg-emeraldBrand transition">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                        <button onclick="sepeteEkleDetay()" class="w-full sm:flex-grow py-3.5 px-8 rounded-xl bg-copperBrand text-white font-bold hover:bg-copperLight transition shadow-lg shadow-copperBrand/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-shopping"></i> Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="bg-emeraldDark border-t border-emerald-900/50 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-copperBrand flex items-center justify-center text-white">
+                        <i class="fa-solid fa-briefcase text-sm"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Dayanıklı, modern ve fonksiyonel çanta tasarımlarıyla hayatınızı kolaylaştırıyoruz.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Hızlı Bağlantılar</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-copperBrand transition">Ana Sayfa</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Ürün Kataloğu</a></li>
+                    <li><a href="contact.html" class="hover:text-copperBrand transition">İletişim</a></li>
+                    <li><a href="contact.html#sss" class="hover:text-copperBrand transition">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Kategoriler</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Sırt Çantaları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Ekipmanları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Günlük Çantalar</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Aksesuarları</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Bülten</h4>
+                <p class="text-gray-400 text-sm mb-4">Yeni ürünler ve kampanyalardan haberdar olun.</p>
+                <form onsubmit="event.preventDefault(); alert('Bültene başarıyla kaydoldunuz!');" class="flex gap-2">
+                    <input type="email" placeholder="E-posta adresiniz" required class="bg-gray-900 border border-emerald-900 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-copperBrand w-full">
+                    <button type="submit" class="bg-copperBrand text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-copperLight transition">Kayıt</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-t border-emerald-900/30 py-6 text-center text-xs text-gray-500">
+            &copy; 2025 CarryLab Mağazacılık A.Ş. Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <!-- JS Mantığı -->
+    <script>
+        let mevcutStok = 1;
+        let sepetSayisi = 0;
+
+        async function urunDetayGetir() {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+
+            if (!id) {
+                hataGoster();
+                return;
+            }
+
+            try {
+                const response = await fetch('products.json');
+                const products = await response.json();
+                const urun = products.find(p => p.id === id);
+
+                if (!urun) {
+                    hataGoster();
+                    return;
+                }
+
+                ucluAyarla(urun);
+            } catch (error) {
+                console.error("Ürün yüklenemedi:", error);
+                hataGoster();
+            }
+        }
+
+        function hataGoster() {
+            document.getElementById('urun-detay-wrapper').classList.add('hidden');
+            document.getElementById('urun-bulunamadi').classList.remove('hidden');
+        }
+
+        function ucluAyarla(urun) {
+            mevcutStok = urun.stok;
+            
+            document.getElementById('detay-gorsel').src = urun.gorsel;
+            document.getElementById('detay-gorsel').alt = urun.ad;
+            document.getElementById('detay-kategori').textContent = urun.kategori;
+            document.getElementById('detay-ad').textContent = urun.ad;
+            document.getElementById('detay-puan').textContent = urun.puan;
+            document.getElementById('detay-fiyat').textContent = `₺${urun.fiyat}`;
+            document.getElementById('detay-eski-fiyat').textContent = `₺${urun.eski_fiyat}`;
+            document.getElementById('detay-aciklama').textContent = urun.kisa_aciklama;
+
+            const stokDurum = document.getElementById('detay-stok-durum');
+            if (urun.stok < 5) {
+                stokDurum.innerHTML = `<span class="bg-red-600/20 text-red-400 border border-red-600/30 px-3 py-1 rounded-lg">Son ${urun.stok} ürün!</span>`;
+            } else {
+                stokDurum.innerHTML = `<span class="bg-emerald-900/40 text-emerald-400 border border-emerald-800 px-3 py-1 rounded-lg">Stokta Var (${urun.stok} adet)</span>`;
+            }
+
+            const etiketContainer = document.getElementById('detay-etiket');
+            const indirimYuzdesi = Math.round(((urun.eski_fiyat - urun.fiyat) / urun.eski_fiyat) * 100);
+            etiketContainer.innerHTML = `<span class="bg-copperBrand text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg">%${indirimYuzdesi} İndirim</span>`;
+
+            const ozelliklerListesi = document.getElementById('detay-ozellikler');
+            urun.ozellikler.forEach(ozel => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2';
+                li.innerHTML = `<i class="fa-solid fa-check text-copperBrand"></i> ${ozel}`;
+                ozelliklerListesi.appendChild(li);
+            });
+
+            document.getElementById('adet-input').max = urun.stok;
+        }
+
+        function adetArtir() {
+            const input = document.getElementById('adet-input');
+            let mevcut = parseInt(input.value);
+            if (mevcut < mevcutStok) {
+                input.value = mevcut + 1;
+            } else {
+                alert(`Maksimum stok sınırına ulaştınız (Stok: ${mevcutStok})`);
+            }
+        }
+
+        function adetAzalt() {
+            const input = document.getElementById('adet-input');
+            let mevcut = parseInt(input.value);
+            if (mevcut > 1) {
+                input.value = mevcut - 1;
+            }
+        }
+
+        function sepeteEkleDetay() {
+            const adet = parseInt(document.getElementById('adet-input').value);
+            sepetSayisi += adet;
+            document.getElementById('sepet-sayac').textContent = sepetSayisi;
+            alert(`${adet} adet ürün başarıyla sepete eklendi!`);
+        }
+
+        window.onload = urunDetayGetir;
+    </script>
+</body>
+</html>
