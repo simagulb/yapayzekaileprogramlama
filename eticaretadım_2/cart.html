@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim | CarryLab - Premium Sırt ve Seyahat Çantaları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDark: '#081a14',
+                        emeraldBrand: '#0f2d24',
+                        copperBrand: '#d97736',
+                        copperLight: '#e6955c'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 flex flex-col min-h-screen selection:bg-copperBrand selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-gray-950/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand to-copperBrand flex items-center justify-center text-white shadow-lg shadow-emerald-950/50 group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-gray-200 to-copperLight bg-clip-text text-transparent">CARRYLAB</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="index.html" class="hover:text-copperLight transition-colors">Ana Sayfa</a>
+                <a href="index.html#koleksiyon" class="hover:text-copperLight transition-colors">Koleksiyonlar</a>
+                <a href="index.html#ozellikler" class="hover:text-copperLight transition-colors">Teknoloji</a>
+                <a href="index.html#iletisim" class="hover:text-copperLight transition-colors">İletişim</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="cart.html" class="relative inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:border-copperBrand/50 hover:bg-white/10 text-white transition-all duration-200">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="sepet-sayac" class="absolute -top-1.5 -right-1.5 bg-copperBrand text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+                <nav class="flex items-center gap-2 text-xs uppercase tracking-widest text-gray-400 mb-2 font-semibold">
+                    <a href="index.html" class="hover:text-copperBrand">Mağaza</a>
+                    <span>/</span>
+                    <span class="text-copperLight">Sepetim</span>
+                </nav>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-3">
+                    Alışveriş Sepeti
+                    <span id="sepet-urun-adedi-baslik" class="text-sm font-semibold bg-emeraldDark border border-emeraldBrand/80 text-emerald-300 px-3 py-1 rounded-full">0 Ürün</span>
+                </h1>
+            </div>
+            <button onclick="sepetiTemizleVeGuncelle()" id="sepet-bosalt-btn" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1.5 hover:underline transition-all">
+                <i class="fa-regular fa-trash-can"></i> Sepeti Boşalt
+            </button>
+        </div>
+
+        <div id="bos-sepet-alani" class="hidden py-24 text-center rounded-3xl bg-white/[0.02] border border-dashed border-white/10 max-w-2xl mx-auto px-6">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-3xl bg-emeraldDark/80 border border-emeraldBrand/50 flex items-center justify-center text-copperBrand text-4xl shadow-2xl shadow-emeraldBrand/30">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">Sepetiniz şu an boş</h2>
+            <p class="text-gray-400 text-sm max-w-md mx-auto mb-8">CarryLab'in suya dayanıklı, ergonomik ve teknoloji odaklı sırt çantalarını keşfetmeye hemen başlayın.</p>
+            <a href="index.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-copperBrand to-copperLight hover:brightness-110 text-white font-semibold px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-copperBrand/20">
+                <i class="fa-solid fa-arrow-left"></i> Alışverişe Dön
+            </a>
+        </div>
+
+        <div id="dolu-sepet-alani" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 bg-gray-900/40 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-sm shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-gray-400">
+                                <th class="py-4 px-6 font-semibold">Ürün</th>
+                                <th class="py-4 px-4 font-semibold text-center">Fiyat</th>
+                                <th class="py-4 px-4 font-semibold text-center">Adet</th>
+                                <th class="py-4 px-4 font-semibold text-right">Toplam</th>
+                                <th class="py-4 px-4 font-semibold text-center"><span class="sr-only">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="sepet-tablo-govdesi" class="divide-y divide-white/5 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div class="p-4 bg-white/[0.01] border-t border-white/5 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-truck-fast text-copperLight"></i>
+                        <span>1500 TL üzeri siparişlerde <strong class="text-white">Kargo Ücretsiz!</strong></span>
+                    </div>
+                    <a href="index.html" class="text-copperBrand hover:text-copperLight font-medium inline-flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i> Alışverişe Devam Et
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-gray-900/60 border border-white/10 rounded-2xl p-6 backdrop-blur-sm shadow-xl">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-ticket text-copperBrand"></i> İndirim Kuponu
+                    </h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="kupon-kodu-input" placeholder="Örn: OGRENCI20" class="flex-grow bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm uppercase text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                        <button onclick="kuponUygula()" class="bg-copperBrand hover:bg-copperLight text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap shadow-md">
+                            Uygula
+                        </button>
+                    </div>
+                    <div id="kupon-mesaj" class="mt-3 text-xs hidden"></div>
+
+                    <div id="aktif-kupon-rozeti" class="hidden mt-3 p-2.5 rounded-xl bg-emeraldDark border border-emeraldBrand flex items-center justify-between text-xs text-emerald-300">
+                        <span class="flex items-center gap-2 font-medium">
+                            <i class="fa-solid fa-tag"></i> <span id="aktif-kupon-adi">KOD</span> uygulandı
+                        </span>
+                        <button onclick="kuponKaldir()" class="text-gray-400 hover:text-rose-400 transition-colors">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap gap-2 text-[11px] text-gray-400">
+                        <span>Deneyebileceğiniz kodlar:</span>
+                        <button onclick="kuponKopyala('OGRENCI20')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-copperLight font-mono border border-white/10 transition-colors">OGRENCI20 (-%20)</button>
+                        <button onclick="kuponKopyala('HOSGELDIN100')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-copperLight font-mono border border-white/10 transition-colors">HOSGELDIN100 (-100₺)</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-b from-gray-900/90 to-[#081a14]/90 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-36 h-36 bg-copperBrand/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <h3 class="text-lg font-bold text-white mb-5 pb-3 border-b border-white/10">Sipariş Özeti</h3>
+
+                    <div class="space-y-3.5 text-sm text-gray-300">
+                        <div class="flex justify-between items-center">
+                            <span>Ara Toplam</span>
+                            <span id="ozet-ara-toplam" class="font-medium text-white">0,00 TL</span>
+                        </div>
+
+                        <div id="ozet-indirim-satiri" class="hidden justify-between items-center text-emerald-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-gift text-xs"></i> Kupon İndirimi</span>
+                            <span id="ozet-indirim-tutari" class="font-semibold">-0,00 TL</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-1">
+                                <span>Kargo Ücreti</span>
+                                <i class="fa-solid fa-circle-info text-[11px] text-gray-500" title="1500 TL üzeri kargo ücretsizdir."></i>
+                            </div>
+                            <span id="ozet-kargo-ucreti" class="font-medium text-white">75,00 TL</span>
+                        </div>
+
+                        <div class="flex justify-between items-center text-gray-400 text-xs">
+                            <span>Tahmini KDV (%20)</span>
+                            <span id="ozet-kdv-tutari" class="font-mono">0,00 TL</span>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                            <span class="text-base font-bold text-white">Genel Toplam</span>
+                            <div class="text-right">
+                                <span id="ozet-genel-toplam" class="text-2xl font-black text-copperLight">0,00 TL</span>
+                                <span class="block text-[11px] text-gray-400">KDV Dahil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" id="odeme-adimina-gec-btn" class="mt-6 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-copperBrand to-copperLight hover:brightness-110 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-copperBrand/30 group">
+                        <span>Ödemeye Geç</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                    <div class="mt-4 flex items-center justify-center gap-4 text-xs text-gray-400">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-lock text-emerald-400"></i> 256-Bit SSL</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-rotate-left text-copperBrand"></i> 14 Gün İade</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-950 border-t border-white/10 mt-20 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emeraldBrand to-copperBrand flex items-center justify-center text-white">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <span class="text-lg font-bold text-white tracking-wider">CARRYLAB</span>
+                <span class="text-xs text-gray-400">© 2026 Tüm Hakları Saklıdır.</span>
+            </div>
+            <div class="flex items-center gap-6 text-gray-400 text-lg">
+                <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-apple-pay hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-stripe hover:text-white transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let uygulananKupon = null;
+
+        function formatTL(miktar) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(miktar);
+        }
+
+        function kuponKopyala(kod) {
+            document.getElementById('kupon-kodu-input').value = kod;
+            kuponUygula();
+        }
+
+        function kuponUygula() {
+            const input = document.getElementById('kupon-kodu-input');
+            const kod = input.value.trim().toUpperCase();
+            const sepet = sepetiGetir();
+
+            if (sepet.length === 0) {
+                mesajGoster("Sepetiniz boşken kupon uygulayamazsınız.", "hata");
+                return;
+            }
+
+            if (!kod) {
+                mesajGoster("Lütfen geçerli bir indirim kodu giriniz.", "hata");
+                return;
+            }
+
+            if (kod === 'OGRENCI20') {
+                uygulananKupon = { kod: 'OGRENCI20', tip: 'yuzde', deger: 0.20, aciklama: '%20 İndirim' };
+                localStorage.setItem('carrylab_kupon', JSON.stringify(uygulananKupon));
+                kuponArayuzuGuncelle();
+                sepetTablosunuCiz();
+                mesajGoster("Tebrikler! %20 Öğrenci indirimi uygulandı.", "basari");
+            } else if (kod === 'HOSGELDIN100') {
+                uygulananKupon = { kod: 'HOSGELDIN100', tip: 'sabit', deger: 100, aciklama: '100 TL İndirim' };
+                localStorage.setItem('carrylab_kupon', JSON.stringify(uygulananKupon));
+                kuponArayuzuGuncelle();
+                sepetTablosunuCiz();
+                mesajGoster("Tebrikler! 100 TL Hoş geldin indirimi uygulandı.", "basari");
+            } else {
+                mesajGoster("Geçersiz kupon kodu! OGRENCI20 veya HOSGELDIN100 deneyin.", "hata");
+            }
+        }
+
+        function kuponKaldir() {
+            uygulananKupon = null;
+            localStorage.removeItem('carrylab_kupon');
+            sessionStorage.removeItem('carrylab_kupon');
+            document.getElementById('kupon-kodu-input').value = '';
+            kuponArayuzuGuncelle();
+            sepetTablosunuCiz();
+            mesajGoster("İndirim kuponu kaldırıldı.", "bilgi");
+        }
+
+        function kuponArayuzuGuncelle() {
+            const aktifRozet = document.getElementById('aktif-kupon-rozeti');
+            const aktifKodAdi = document.getElementById('aktif-kupon-adi');
+            if (uygulananKupon) {
+                aktifRozet.classList.remove('hidden');
+                aktifKodAdi.textContent = `${uygulananKupon.kod} (${uygulananKupon.aciklama})`;
+            } else {
+                aktifRozet.classList.add('hidden');
+            }
+        }
+
+        function mesajGoster(metin, tur) {
+            const mesajEl = document.getElementById('kupon-mesaj');
+            mesajEl.classList.remove('hidden', 'text-rose-400', 'text-emerald-400', 'text-gray-400');
+            if (tur === 'basari') mesajEl.classList.add('text-emerald-400');
+            else if (tur === 'hata') mesajEl.classList.add('text-rose-400');
+            else mesajEl.classList.add('text-gray-400');
+
+            mesajEl.innerHTML = `<i class="fa-solid ${tur === 'basari' ? 'fa-check-circle' : 'fa-triangle-exclamation'}"></i> ${metin}`;
+        }
+
+        function sepetiTemizleVeGuncelle() {
+            if (confirm("Sepetinizdeki tüm ürünleri silmek istediğinize emin misiniz?")) {
+                sepetiTemizle();
+                kuponKaldir();
+                sepetTablosunuCiz();
+            }
+        }
+
+        function sepetTablosunuCiz() {
+            const sepet = sepetiGetir();
+            const bosAlan = document.getElementById('bos-sepet-alani');
+            const doluAlan = document.getElementById('dolu-sepet-alani');
+            const tabloGovde = document.getElementById('sepet-tablo-govdesi');
+            const baslikSayac = document.getElementById('sepet-urun-adedi-baslik');
+            const bosaltBtn = document.getElementById('sepet-bosalt-btn');
+
+            const toplamAdet = sepet.reduce((t, i) => t + (Number(i.adet) || 0), 0);
+            baslikSayac.textContent = `${toplamAdet} Ürün`;
+
+            if (sepet.length === 0) {
+                bosAlan.classList.remove('hidden');
+                doluAlan.classList.add('hidden');
+                bosaltBtn.classList.add('hidden');
+                return;
+            }
+
+            bosAlan.classList.add('hidden');
+            doluAlan.classList.remove('hidden');
+            bosaltBtn.classList.remove('hidden');
+
+            tabloGovde.innerHTML = sepet.map(urun => {
+                const satirToplam = (Number(urun.fiyat) || 0) * (Number(urun.adet) || 1);
+                return `
+                    <tr class="hover:bg-white/[0.02] transition-colors group">
+                        <td class="py-4 px-6">
+                            <div class="flex items-center gap-4">
+                                <img src="${urun.gorsel}" alt="${urun.ad}" class="w-16 h-16 object-cover rounded-xl border border-white/10 bg-emeraldDark flex-shrink-0">
+                                <div>
+                                    <h4 class="font-bold text-white group-hover:text-copperLight transition-colors">${urun.ad}</h4>
+                                    <span class="text-xs text-gray-400">Stok Durumu: ${urun.stok} Adet</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 text-center font-medium text-gray-300">
+                            ${formatTL(urun.fiyat)}
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            <div class="inline-flex items-center border border-white/10 rounded-xl bg-white/5 overflow-hidden">
+                                <button onclick="adetDegistir('${urun.id}', -1)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                                    <i class="fa-solid fa-minus text-xs"></i>
+                                </button>
+                                <span class="w-10 text-center font-bold text-sm text-white">${urun.adet}</span>
+                                <button onclick="adetDegistir('${urun.id}', 1)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 text-right font-bold text-white">
+                            ${formatTL(satirToplam)}
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            <button onclick="urunuSil('${urun.id}')" class="text-gray-500 hover:text-rose-400 p-2 transition-colors rounded-lg hover:bg-rose-500/10" title="Ürünü Sil">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const araToplam = sepet.reduce((t, i) => t + (Number(i.fiyat) * Number(i.adet)), 0);
+
+            let indirimTutari = 0;
+            if (uygulananKupon) {
+                if (uygulananKupon.tip === 'yuzde') {
+                    indirimTutari = araToplam * uygulananKupon.deger;
+                } else if (uygulananKupon.tip === 'sabit') {
+                    indirimTutari = Math.min(uygulananKupon.deger, araToplam);
+                }
+            }
+
+            const indirimliAraToplam = Math.max(0, araToplam - indirimTutari);
+            const kargoUcreti = (sepet.length === 0 || indirimliAraToplam === 0) ? 0 : (indirimliAraToplam >= 1500 ? 0 : 75);
+            const kdvTutari = indirimliAraToplam * 0.20;
+            const genelToplam = indirimliAraToplam + kargoUcreti + kdvTutari;
+
+            document.getElementById('ozet-ara-toplam').textContent = formatTL(araToplam);
+
+            const indirimSatiri = document.getElementById('ozet-indirim-satiri');
+            if (indirimTutari > 0) {
+                indirimSatiri.classList.remove('hidden');
+                indirimSatiri.classList.add('flex');
+                document.getElementById('ozet-indirim-tutari').textContent = `-${formatTL(indirimTutari)}`;
+            } else {
+                indirimSatiri.classList.add('hidden');
+                indirimSatiri.classList.remove('flex');
+            }
+
+            const kargoEl = document.getElementById('ozet-kargo-ucreti');
+            if (kargoUcreti === 0 && indirimliAraToplam > 0) {
+                kargoEl.innerHTML = '<span class="text-emerald-400 font-semibold">Ücretsiz</span>';
+            } else {
+                kargoEl.textContent = formatTL(kargoUcreti);
+            }
+
+            document.getElementById('ozet-kdv-tutari').textContent = formatTL(kdvTutari);
+            document.getElementById('ozet-genel-toplam').textContent = formatTL(genelToplam);
+        }
+
+        window.addEventListener('sepetGuncellendi', () => {
+            sepetTablosunuCiz();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const kayitliKupon = localStorage.getItem('carrylab_kupon') || sessionStorage.getItem('carrylab_kupon');
+            if (kayitliKupon) {
+                try {
+                    uygulananKupon = JSON.parse(kayitliKupon);
+                    kuponArayuzuGuncelle();
+                } catch (e) {}
+            }
+            sepetTablosunuCiz();
+        });
+    </script>
+</body>
+</html>

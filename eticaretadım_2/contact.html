@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim & SSS - CarryLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBrand: '#0f2d24',
+                        emeraldDark: '#081a14',
+                        copperBrand: '#d97736',
+                        copperLight: '#e6955c',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-emeraldDark/95 backdrop-blur border-b border-emerald-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-copperBrand flex items-center justify-center text-white shadow-lg shadow-copperBrand/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-briefcase text-xl"></i>
+                </div>
+                <span class="text-2xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-copperBrand transition">Ana Sayfa</a>
+                <a href="index.html#katalog" class="text-gray-300 hover:text-copperBrand transition">Katalog</a>
+                <a href="contact.html" class="text-copperBrand transition">İletişim & SSS</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="cart.html" class="relative p-2.5 rounded-xl bg-emeraldBrand border border-emerald-800 text-gray-200 hover:text-copperBrand transition flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="hidden sm:inline text-sm font-semibold">Sepetim</span>
+                    <span id="sepet-sayac" class="absolute -top-2 -right-2 bg-copperBrand text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- İÇERİK -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        
+        <!-- Sayfa Başlığı -->
+        <div class="text-center mb-16">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-copperBrand/10 text-copperBrand font-semibold text-sm mb-3 border border-copperBrand/20">
+                Destek ve İletişim
+            </span>
+            <h1 class="text-4xl font-black tracking-tight text-white">Size Nasıl Yardımcı Olabiliriz?</h1>
+            <p class="text-gray-400 mt-2 max-w-xl mx-auto">Sorularınız için bizimle iletişime geçebilir ya da sık sorulan soruları inceleyebilirsiniz.</p>
+        </div>
+
+        <!-- Bilgi Kartları -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-emeraldDark/60 border border-emerald-900/60 p-8 rounded-3xl text-center hover:border-copperBrand/50 transition">
+                <div class="w-14 h-14 rounded-2xl bg-copperBrand/10 text-copperBrand flex items-center justify-center mx-auto mb-6 text-xl border border-copperBrand/20">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Merkez Ofis</h3>
+                <p class="text-gray-400 text-sm">Maslak Mah. Teknoloji Cad. No:42 Sarıyer / İstanbul</p>
+            </div>
+            
+            <div class="bg-emeraldDark/60 border border-emerald-900/60 p-8 rounded-3xl text-center hover:border-copperBrand/50 transition">
+                <div class="w-14 h-14 rounded-2xl bg-copperBrand/10 text-copperBrand flex items-center justify-center mx-auto mb-6 text-xl border border-copperBrand/20">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Telefon Desteği</h3>
+                <p class="text-gray-400 text-sm">+90 (212) 555 0199<br>Hafta içi 09:00 - 18:00</p>
+            </div>
+
+            <div class="bg-emeraldDark/60 border border-emerald-900/60 p-8 rounded-3xl text-center hover:border-copperBrand/50 transition">
+                <div class="w-14 h-14 rounded-2xl bg-copperBrand/10 text-copperBrand flex items-center justify-center mx-auto mb-6 text-xl border border-copperBrand/20">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">E-Posta</h3>
+                <p class="text-gray-400 text-sm">destek@carrylab.com<br>info@carrylab.com</p>
+            </div>
+        </div>
+
+        <!-- İletişim Formu ve SSS Bölümü -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-20">
+            
+            <!-- İletişim Formu -->
+            <div class="bg-emeraldDark/80 border border-emerald-900/60 p-8 sm:p-10 rounded-3xl">
+                <h2 class="text-2xl font-black text-white mb-2">Bize Mesaj Gönderin</h2>
+                <p class="text-gray-400 text-sm mb-6">Formu doldurun, en kısa sürede size dönüş yapalım.</p>
+                
+                <form id="iletisim-formu" onsubmit="formuDogrula(event)" class="space-y-5" novalidate>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Adınız Soyadınız</label>
+                        <input type="text" id="form-ad" placeholder="Örn: Ahmet Yılmaz" 
+                            class="w-full bg-gray-900 border border-emerald-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-copperBrand transition">
+                        <span id="hata-ad" class="text-red-400 text-xs mt-1 hidden">Lütfen adınızı ve soyadınızı giriniz.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">E-Posta Adresiniz</label>
+                        <input type="email" id="form-email" placeholder="ornek@mail.com" 
+                            class="w-full bg-gray-900 border border-emerald-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-copperBrand transition">
+                        <span id="hata-email" class="text-red-400 text-xs mt-1 hidden">Lütfen geçerli bir e-posta adresi giriniz.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Konu</label>
+                        <input type="text" id="form-konu" placeholder="Mesajınızın konusu" 
+                            class="w-full bg-gray-900 border border-emerald-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-copperBrand transition">
+                        <span id="hata-konu" class="text-red-400 text-xs mt-1 hidden">Lütfen bir konu başlığı giriniz.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Mesajınız</label>
+                        <textarea id="form-mesaj" rows="4" placeholder="Mesajınızı buraya yazın..." 
+                            class="w-full bg-gray-900 border border-emerald-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-copperBrand transition resize-none"></textarea>
+                        <span id="hata-mesaj" class="text-red-400 text-xs mt-1 hidden">Lütfen mesajınızı giriniz (en az 10 karakter).</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-copperBrand text-white font-bold hover:bg-copperLight transition shadow-lg shadow-copperBrand/20">
+                        Mesajı Gönder
+                    </button>
+                    
+                    <div id="basari-mesaji" class="hidden p-4 rounded-xl bg-emerald-900/40 border border-emerald-700 text-emerald-400 text-sm font-semibold text-center">
+                        Mesajınız başarıyla gönderildi! Teşekkür ederiz.
+                    </div>
+                </form>
+            </div>
+
+            <!-- SSS (Akordeon) -->
+            <div id="sss" class="space-y-4">
+                <h2 class="text-2xl font-black text-white mb-6">Sıkça Sorulan Sorular</h2>
+                
+                <!-- Akordeon 1 -->
+                <div class="bg-emeraldDark/60 border border-emerald-900/60 rounded-2xl overflow-hidden transition">
+                    <button onclick="akordeonAcKapat(this)" class="w-full p-6 text-left flex items-center justify-between font-bold text-white focus:outline-none">
+                        <span>Siparişlerim kaç günde teslim edilir?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-gray-400 text-sm hidden">
+                        Siparişleriniz aynı gün kargoya verilmekte olup, bulunduğunuz bölgeye bağlı olarak genellikle 1-3 iş günü içinde adresinize teslim edilmektedir.
+                    </div>
+                </div>
+
+                <!-- Akordeon 2 -->
+                <div class="bg-emeraldDark/60 border border-emerald-900/60 rounded-2xl overflow-hidden transition">
+                    <button onclick="akordeonAcKapat(this)" class="w-full p-6 text-left flex items-center justify-between font-bold text-white focus:outline-none">
+                        <span>Ürün iade ve değişim şartları nelerdir?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-gray-400 text-sm hidden">
+                        Satın aldığınız ürünleri kullanılmamış ve orijinal ambalajında olmak kaydıyla 14 gün içinde koulsuz şartsız iade edebilir veya değişim talep edebilirsiniz.
+                    </div>
+                </div>
+
+                <!-- Akordeon 3 -->
+                <div class="bg-emeraldDark/60 border border-emerald-900/60 rounded-2xl overflow-hidden transition">
+                    <button onclick="akordeonAcKapat(this)" class="w-full p-6 text-left flex items-center justify-between font-bold text-white focus:outline-none">
+                        <span>Ürünleriniz su geçirmez mi?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-gray-400 text-sm hidden">
+                        CarryLab koleksiyonundaki ürünlerimizin çok büyük bir bölümü su itici veya tamamen su geçirmez özel kumaşlar ve fermuarlarla üretilmektedir. Ürün detaylarında özellikler kısmını inceleyebilirsiniz.
+                    </div>
+                </div>
+
+                <!-- Akordeon 4 -->
+                <div class="bg-emeraldDark/60 border border-emerald-900/60 rounded-2xl overflow-hidden transition">
+                    <button onclick="akordeonAcKapat(this)" class="w-full p-6 text-left flex items-center justify-between font-bold text-white focus:outline-none">
+                        <span>Ödeme esnasında hangi yöntemleri kullanabilirim?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-gray-400 text-sm hidden">
+                        Kredi kartı, banka kartı ve kapıda ödeme seçeneklerinin yanı sıra güvenli altyapımız ile taksitli alışveriş imkanlarından da faydalanabilirsiniz.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="bg-emeraldDark border-t border-emerald-900/50 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-copperBrand flex items-center justify-center text-white">
+                        <i class="fa-solid fa-briefcase text-sm"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Dayanıklı, modern ve fonksiyonel çanta tasarımlarıyla hayatınızı kolaylaştırıyoruz.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Hızlı Bağlantılar</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-copperBrand transition">Ana Sayfa</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Ürün Kataloğu</a></li>
+                    <li><a href="contact.html" class="hover:text-copperBrand transition">İletişim</a></li>
+                    <li><a href="contact.html#sss" class="hover:text-copperBrand transition">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Kategoriler</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Sırt Çantaları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Ekipmanları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Günlük Çantalar</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Aksesuarları</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Bülten</h4>
+                <p class="text-gray-400 text-sm mb-4">Yeni ürünler ve kampanyalardan haberdar olun.</p>
+                <form onsubmit="event.preventDefault(); alert('Bültene başarıyla kaydoldunuz!');" class="flex gap-2">
+                    <input type="email" placeholder="E-posta adresiniz" required class="bg-gray-900 border border-emerald-900 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-copperBrand w-full">
+                    <button type="submit" class="bg-copperBrand text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-copperLight transition">Kayıt</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-t border-emerald-900/30 py-6 text-center text-xs text-gray-500">
+            &copy; 2025 CarryLab Mağazacılık A.Ş. Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <!-- JS Mantığı -->
+    <script>
+        // Akordeon İşlevi
+        function akordeonAcKapat(btn) {
+            const icerik = btn.nextElementSibling;
+            const ikon = btn.querySelector('fa-chevron-down') || btn.querySelector('i');
+            
+            if (icerik.classList.contains('hidden')) {
+                icerik.classList.remove('hidden');
+                ikon.style.transform = 'rotate(180deg)';
+            } else {
+                icerik.classList.add('hidden');
+                ikon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Form Doğrulama
+        function formuDogrula(e) {
+            e.preventDefault();
+            
+            let hataVar = false;
+
+            const ad = document.getElementById('form-ad').value.trim();
+            const email = document.getElementById('form-email').value.trim();
+            const konu = document.getElementById('form-konu').value.trim();
+            const mesaj = document.getElementById('form-mesaj').value.trim();
+
+            const hataAd = document.getElementById('hata-ad');
+            const hataEmail = document.getElementById('hata-email');
+            const hataKonu = document.getElementById('hata-konu');
+            const hataMesaj = document.getElementById('hata-mesaj');
+            const basariMesaji = document.getElementById('basari-mesaji');
+
+            // Ad kontrolü
+            if (ad.length < 3) {
+                hataAd.classList.remove('hidden');
+                hataVar = true;
+            } else {
+                hataAd.classList.add('hidden');
+            }
+
+            // Email kontrolü
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                hataEmail.classList.remove('hidden');
+                hataVar = true;
+            } else {
+                hataEmail.classList.add('hidden');
+            }
+
+            // Konu kontrolü
+            if (konu.length < 2) {
+                hataKonu.classList.remove('hidden');
+                hataVar = true;
+            } else {
+                hataKonu.classList.add('hidden');
+            }
+
+            // Mesaj kontrolü
+            if (mesaj.length < 10) {
+                hataMesaj.classList.remove('hidden');
+                hataVar = true;
+            } else {
+                hataMesaj.classList.add('hidden');
+            }
+
+            if (!hataVar) {
+                basariMesaji.classList.remove('hidden');
+                document.getElementById('iletisim-formu').reset();
+                setTimeout(() => basariMesaji.classList.add('hidden'), 5000);
+            }
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

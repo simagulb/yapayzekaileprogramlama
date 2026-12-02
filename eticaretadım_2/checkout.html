@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme ve Teslimat | CarryLab</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDark: '#081a14',
+                        emeraldBrand: '#0f2d24',
+                        copperBrand: '#d97736',
+                        copperLight: '#e6955c'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-card { font-family: 'Share Tech Mono', monospace; }
+
+        /* 3D Kredi Kartı Çevirme Stilleri */
+        .kart-sahnesi {
+            perspective: 1200px;
+        }
+        .kart-govde {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .kart-govde.flipped {
+            transform: rotateY(180deg);
+        }
+        .kart-on, .kart-arka {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .kart-arka {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 flex flex-col min-h-screen selection:bg-copperBrand selection:text-white">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-40 bg-gray-950/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand to-copperBrand flex items-center justify-center text-white shadow-lg shadow-emerald-950/50 group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-gray-200 to-copperLight bg-clip-text text-transparent">CARRYLAB</span>
+            </a>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden sm:flex items-center gap-2 text-xs text-gray-400">
+                    <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-check"></i> Sepet</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span class="text-copperLight font-bold flex items-center gap-1"><i class="fa-solid fa-credit-card"></i> Ödeme</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span>Onay</span>
+                </div>
+                <a href="cart.html" class="relative inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:border-copperBrand/50 hover:bg-white/10 text-white transition-all duration-200">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="sepet-sayac" class="absolute -top-1.5 -right-1.5 bg-copperBrand text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div class="mb-8 border-b border-white/10 pb-6">
+            <nav class="flex items-center gap-2 text-xs uppercase tracking-widest text-gray-400 mb-2 font-semibold">
+                <a href="cart.html" class="hover:text-copperBrand">Sepet</a>
+                <span>/</span>
+                <span class="text-copperLight">Güvenli Ödeme</span>
+            </nav>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-3">
+                Teslimat ve Ödeme Bilgileri
+            </h1>
+        </div>
+
+        <form id="odeme-formu" onsubmit="siparisTamamla(event)" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- SOL VE ORTA: TESLİMAT + SANAL KREDİ KARTI -->
+            <div class="lg:col-span-8 space-y-10">
+                
+                <!-- 1. TESLİMAT ADRESİ -->
+                <div class="bg-gray-900/40 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+                    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3 pb-3 border-b border-white/10">
+                        <span class="w-8 h-8 rounded-lg bg-emeraldDark border border-emeraldBrand flex items-center justify-center text-copperLight text-sm font-black">1</span>
+                        Teslimat Adresi
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Ad Soyad *</label>
+                            <input type="text" id="ad-soyad" required placeholder="Ahmet Yılmaz" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-ad-soyad">Lütfen geçerli bir ad soyad giriniz.</span>
+                        </div>
+
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Telefon (05XX) *</label>
+                            <input type="tel" id="telefon" required placeholder="05XXXXXXXXX" maxlength="11" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-telefon">Telefon numarası 05 ile başlamalı ve 11 haneli olmalıdır.</span>
+                        </div>
+
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">İl *</label>
+                            <input type="text" id="il" required placeholder="İstanbul" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-il">İl alanı zorunludur.</span>
+                        </div>
+
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">İlçe *</label>
+                            <input type="text" id="ilce" required placeholder="Kadıköy" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-ilce">İlçe alanı zorunludur.</span>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Açık Adres (Cadde, Mahalle, No, Daire) *</label>
+                            <textarea id="adres" required rows="3" placeholder="Bağdat Caddesi No: 42 Daire: 7" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors"></textarea>
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-adres">Lütfen en az 10 karakterden oluşan açık adres giriniz.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. KREDİ KARTI BİLGİLERİ & 3D SANAL KART -->
+                <div class="bg-gray-900/40 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+                    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3 pb-3 border-b border-white/10">
+                        <span class="w-8 h-8 rounded-lg bg-emeraldDark border border-emeraldBrand flex items-center justify-center text-copperLight text-sm font-black">2</span>
+                        Kart ile Güvenli Ödeme
+                    </h2>
+
+                    <!-- 3D KART ALANI -->
+                    <div class="kart-sahnesi max-w-sm mx-auto mb-8">
+                        <div id="sanal-kart" class="kart-govde shadow-2xl">
+                            <!-- KART ÖN YÜZ -->
+                            <div class="kart-on bg-gradient-to-tr from-emeraldDark via-[#0f2d24] to-gray-900 border border-emerald-500/30 p-6 flex flex-col justify-between text-white shadow-xl shadow-black/60 overflow-hidden">
+                                <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-copperBrand/15 rounded-full blur-2xl pointer-events-none"></div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-10 h-7 rounded-md bg-amber-400/80 border border-amber-300 flex items-center justify-center">
+                                            <div class="w-6 h-4 border border-amber-800/40 rounded-sm grid grid-cols-2 gap-0.5"></div>
+                                        </div>
+                                        <i class="fa-solid fa-wifi text-gray-400 rotate-90 text-sm"></i>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-xs font-bold tracking-widest text-copperLight">CARRY</span>
+                                        <span class="text-xs font-light text-white">PAY</span>
+                                    </div>
+                                </div>
+
+                                <div class="my-2">
+                                    <div id="kart-gorunum-no" class="font-card text-xl sm:text-2xl tracking-[0.18em] text-gray-100 font-medium">
+                                        •••• •••• •••• ••••
+                                    </div>
+                                </div>
+
+                                <div class="flex items-end justify-between text-xs">
+                                    <div>
+                                        <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">Kart Sahibi</span>
+                                        <span id="kart-gorunum-ad" class="font-semibold tracking-wider uppercase text-white truncate max-w-[190px] block">
+                                            AD SOYAD
+                                        </span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">SKT</span>
+                                        <span id="kart-gorunum-skt" class="font-card text-sm font-semibold tracking-widest text-white">
+                                            AA/YY
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- KART ARKA YÜZ -->
+                            <div class="kart-arka bg-gradient-to-tr from-gray-950 via-emeraldDark to-gray-900 border border-white/10 p-6 flex flex-col justify-between text-white shadow-xl shadow-black/60">
+                                <div class="w-full h-10 bg-black/80 -mx-6 mt-1"></div>
+                                
+                                <div>
+                                    <div class="flex items-center justify-between text-[10px] uppercase text-gray-400 mb-1 px-1 font-semibold">
+                                        <span>Güvenlik Kodu</span>
+                                        <span>CVV</span>
+                                    </div>
+                                    <div class="bg-white/10 rounded-lg p-2.5 flex items-center justify-end font-card text-sm tracking-widest text-amber-300 font-bold border border-white/10">
+                                        <span id="kart-gorunum-cvv">•••</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-[9px] text-gray-500 text-center tracking-tight">
+                                    Bu kart CarryLab 256-Bit SSL uçtan uca şifreleme ile korunmaktadır.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KART FORMU ALANLARI -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Kart Üzerindeki İsim *</label>
+                            <input type="text" id="kart-ad" required placeholder="AHMET YILMAZ" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm uppercase text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-kart-ad">Kart üzerindeki isim gereklidir.</span>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Kart Numarası *</label>
+                            <div class="relative">
+                                <input type="text" id="kart-no" required placeholder="4543 •••• •••• ••••" maxlength="19" class="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-12 py-3 text-sm text-white placeholder-gray-500 font-card tracking-wider focus:outline-none focus:border-copperBrand transition-colors">
+                                <i class="fa-regular fa-credit-card absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-kart-no">Geçerli bir 16 haneli kart numarası giriniz.</span>
+                        </div>
+
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Son Kullanma Tarihi (AA/YY) *</label>
+                            <input type="text" id="kart-skt" required placeholder="12/28" maxlength="5" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 font-card tracking-wider focus:outline-none focus:border-copperBrand transition-colors">
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-kart-skt">Geçerli bir SKT (AA/YY) giriniz.</span>
+                        </div>
+
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Güvenlik Kodu (CVV) *</label>
+                            <div class="relative">
+                                <input type="password" id="kart-cvv" required placeholder="•••" maxlength="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 font-card tracking-wider focus:outline-none focus:border-copperBrand transition-colors">
+                                <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                            </div>
+                            <span class="text-rose-400 text-xs hidden mt-1" id="hata-kart-cvv">3 haneli CVV kodunu giriniz.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SAĞ: SİPARİŞ ÖZETİ VE ONAY BUTONU -->
+            <div class="lg:col-span-4 sticky top-28 space-y-6">
+                <div class="bg-gradient-to-b from-gray-900/90 to-[#081a14]/90 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-2xl">
+                    <h3 class="text-lg font-bold text-white mb-4 pb-3 border-b border-white/10 flex items-center justify-between">
+                        <span>Sipariş Özeti</span>
+                        <a href="cart.html" class="text-xs font-normal text-copperLight hover:underline">Sepeti Düzenle</a>
+                    </h3>
+
+                    <!-- Minyatür Ürün Listesi -->
+                    <div id="odeme-urun-listesi" class="max-h-48 overflow-y-auto space-y-3 pr-1 mb-5 divide-y divide-white/5 text-xs">
+                        <!-- JS ile dolar -->
+                    </div>
+
+                    <div class="space-y-3 text-xs sm:text-sm text-gray-300 border-t border-white/10 pt-4">
+                        <div class="flex justify-between">
+                            <span>Ara Toplam</span>
+                            <span id="odeme-ara-toplam" class="text-white font-medium">0,00 TL</span>
+                        </div>
+                        <div id="odeme-indirim-satiri" class="hidden justify-between text-emerald-400">
+                            <span>Kupon İndirimi</span>
+                            <span id="odeme-indirim-tutari">-0,00 TL</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Kargo</span>
+                            <span id="odeme-kargo" class="text-white font-medium">Ücretsiz</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>KDV (%20)</span>
+                            <span id="odeme-kdv" class="font-mono">0,00 TL</span>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex justify-between items-baseline">
+                            <span class="text-sm font-bold text-white">Toplam Ödenecek</span>
+                            <span id="odeme-genel-toplam" class="text-xl font-black text-copperLight">0,00 TL</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="siparis-onay-btn" class="mt-6 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-copperBrand to-copperLight hover:brightness-110 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-xl shadow-copperBrand/30 group">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                        <span>Siparişi Onayla ve Bitir</span>
+                    </button>
+
+                    <p class="text-[11px] text-gray-500 text-center mt-3">
+                        "Siparişi Onayla" butonuna tıklayarak <a href="#" class="underline hover:text-gray-300">Ön Bilgilendirme Koşulları</a>'nı kabul etmiş sayılırsınız.
+                    </p>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- SİPARİŞ ONAY FİŞİ MODALI -->
+    <div id="onay-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-gray-900 border border-emerald-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden animate-in fade-in zoom-in duration-300">
+            <div class="absolute -top-24 -left-24 w-48 h-48 bg-emeraldBrand/40 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-copperBrand/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emeraldDark border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-3xl shadow-xl shadow-emerald-950/80">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-black text-white">Siparişiniz Alındı!</h3>
+                <p class="text-xs text-gray-400 mt-1">Ödemeniz başarıyla doğrulandı ve siparişiniz hazırlandı.</p>
+            </div>
+
+            <!-- FİŞ KARTI -->
+            <div class="mt-6 bg-white/[0.03] border border-white/10 rounded-2xl p-5 space-y-3 text-xs">
+                <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                    <span class="text-gray-400">Sipariş Numarası</span>
+                    <span id="fis-siparis-no" class="font-mono font-bold text-copperLight text-sm">#SP-2026-0000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Alıcı Adı</span>
+                    <span id="fis-alici" class="font-semibold text-white">Ahmet Yılmaz</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Teslimat Şehri</span>
+                    <span id="fis-sehir" class="text-white">Kadıköy / İstanbul</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Ödeme Yöntemi</span>
+                    <span class="text-white flex items-center gap-1.5"><i class="fa-regular fa-credit-card text-copperBrand"></i> Kredi Kartı</span>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-white/10 text-sm">
+                    <span class="font-bold text-white">Ödenen Tutar</span>
+                    <span id="fis-toplam" class="font-black text-emerald-400 text-base">0,00 TL</span>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <a href="index.html" class="flex-1 text-center bg-gradient-to-r from-copperBrand to-copperLight hover:brightness-110 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg text-sm">
+                    Alışverişe Devam Et
+                </a>
+                <button onclick="window.print()" class="px-5 py-3.5 rounded-xl border border-white/10 hover:bg-white/5 text-gray-300 text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-solid fa-print"></i> Yazdır
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="bg-gray-950 border-t border-white/10 mt-20 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emeraldBrand to-copperBrand flex items-center justify-center text-white">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <span class="text-lg font-bold text-white tracking-wider">CARRYLAB</span>
+                <span class="text-xs text-gray-400">© 2026 Güvenli Ödeme Altyapısı</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+                <span><i class="fa-solid fa-lock text-emerald-400"></i> TLS 1.3 / 256-Bit</span>
+                <span>•</span>
+                <span>PCI-DSS Uyumlu</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Ortak Sepet Motoru -->
+    <script src="app.js"></script>
+
+    <script>
+        // Para formatlayıcı
+        function formatTL(miktar) {
+            return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(miktar);
+        }
+
+        let sonHesaplananToplam = 0;
+
+        // Sipariş Özetini Sayfaya Yansıt
+        function ozetiHesapla() {
+            const sepet = sepetiGetir();
+            if (sepet.length === 0) {
+                // Sepet boşsa cart sayfasına yönlendir
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const listEl = document.getElementById('odeme-urun-listesi');
+            listEl.innerHTML = sepet.map(i => `
+                <div class="flex justify-between items-center py-2">
+                    <div class="flex items-center gap-2.5 truncate">
+                        <img src="${i.gorsel}" class="w-8 h-8 rounded-lg object-cover border border-white/10 flex-shrink-0">
+                        <span class="truncate text-white">${i.ad} <strong class="text-copperLight">x${i.adet}</strong></span>
+                    </div>
+                    <span class="font-medium text-white whitespace-nowrap ml-2">${formatTL(i.fiyat * i.adet)}</span>
+                </div>
+            `).join('');
+
+            const araToplam = sepet.reduce((t, i) => t + (Number(i.fiyat) * Number(i.adet)), 0);
+
+            // Kupon kontrolü (sessionStorage)
+            let indirimTutari = 0;
+            const kuponStr = sessionStorage.getItem('carrylab_kupon');
+            if (kuponStr) {
+                try {
+                    const k = JSON.parse(kuponStr);
+                    if (k.tip === 'yuzde') indirimTutari = araToplam * k.deger;
+                    else if (k.tip === 'sabit') indirimTutari = Math.min(k.deger, araToplam);
+                } catch(e) {}
+            }
+
+            const indirimliAraToplam = Math.max(0, araToplam - indirimTutari);
+            const kargo = indirimliAraToplam >= 1500 ? 0 : 75;
+            const kdv = indirimliAraToplam * 0.20;
+            sonHesaplananToplam = indirimliAraToplam + kargo + kdv;
+
+            document.getElementById('odeme-ara-toplam').textContent = formatTL(araToplam);
+            
+            const indirimSatir = document.getElementById('odeme-indirim-satiri');
+            if (indirimTutari > 0) {
+                indirimSatir.classList.remove('hidden');
+                indirimSatir.classList.add('flex');
+                document.getElementById('odeme-indirim-tutari').textContent = `-${formatTL(indirimTutari)}`;
+            } else {
+                indirimSatir.classList.add('hidden');
+                indirimSatir.classList.remove('flex');
+            }
+
+            document.getElementById('odeme-kargo').innerHTML = kargo === 0 ? '<span class="text-emerald-400 font-semibold">Ücretsiz</span>' : formatTL(kargo);
+            document.getElementById('odeme-kdv').textContent = formatTL(kdv);
+            document.getElementById('odeme-genel-toplam').textContent = formatTL(sonHesaplananToplam);
+        }
+
+        // ================= SANAL KREDİ KARTI ETKİLEŞİMİ =================
+        const sanalKart = document.getElementById('sanal-kart');
+        const kartAdInput = document.getElementById('kart-ad');
+        const kartNoInput = document.getElementById('kart-no');
+        const kartSktInput = document.getElementById('kart-skt');
+        const kartCvvInput = document.getElementById('kart-cvv');
+
+        const gorunumAd = document.getElementById('kart-gorunum-ad');
+        const gorunumNo = document.getElementById('kart-gorunum-no');
+        const gorunumSkt = document.getElementById('kart-gorunum-skt');
+        const gorunumCvv = document.getElementById('kart-gorunum-cvv');
+
+        // Kart Sahibi Senkronizasyonu
+        kartAdInput.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            gorunumAd.textContent = val.trim() ? val : 'AD SOYAD';
+        });
+
+        // Kart Numarası Formatlama & Senkronizasyon (4'lü gruplar)
+        kartNoInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formatted;
+
+            if (formatted) {
+                // Kalan basamakları mermi (•) ile tamamla
+                let padLength = 19 - formatted.length;
+                let bullets = '';
+                for (let i = 0; i < padLength; i++) {
+                    bullets += (i === 4 || i === 9 || i === 14) ? ' ' : '•';
+                }
+                gorunumNo.textContent = formatted;
+            } else {
+                gorunumNo.textContent = '•••• •••• •••• ••••';
+            }
+        });
+
+        // SKT Formatlama (AA/YY)
+        kartSktInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+            if (val.length >= 2) {
+                val = val.substring(0, 2) + '/' + val.substring(2);
+            }
+            e.target.value = val;
+            gorunumSkt.textContent = val ? val : 'AA/YY';
+        });
+
+        // CVV Senkronizasyonu & Kart Flip Olayı
+        kartCvvInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '').substring(0, 3);
+            e.target.value = val;
+            gorunumCvv.textContent = val ? val : '•••';
+        });
+
+        kartCvvInput.addEventListener('focus', () => {
+            sanalKart.classList.add('flipped');
+        });
+
+        kartCvvInput.addEventListener('blur', () => {
+            sanalKart.classList.remove('flipped');
+        });
+
+        // ================= FORM DOĞRULAMA & SİPARİŞİ TAMAMLAMA =================
+        function siparisTamamla(event) {
+            event.preventDefault();
+
+            let gecerli = true;
+
+            // 1. Ad Soyad Kontrolü
+            const adSoyad = document.getElementById('ad-soyad');
+            const hataAdSoyad = document.getElementById('hata-ad-soyad');
+            if (!adSoyad.value.trim() || adSoyad.value.trim().length < 3) {
+                hataAdSoyad.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataAdSoyad.classList.add('hidden');
+            }
+
+            // 2. Telefon Kontrolü (05 ile başlamalı ve 11 hane olmalı)
+            const telefon = document.getElementById('telefon');
+            const hataTelefon = document.getElementById('hata-telefon');
+            const telDeger = telefon.value.replace(/\s+/g, '');
+            const telRegex = /^05\d{9}$/;
+            if (!telRegex.test(telDeger)) {
+                hataTelefon.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataTelefon.classList.add('hidden');
+            }
+
+            // 3. İl / İlçe
+            const il = document.getElementById('il');
+            const hataIl = document.getElementById('hata-il');
+            if (!il.value.trim()) {
+                hataIl.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataIl.classList.add('hidden');
+            }
+
+            const ilce = document.getElementById('ilce');
+            const hataIlce = document.getElementById('hata-ilce');
+            if (!ilce.value.trim()) {
+                hataIlce.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataIlce.classList.add('hidden');
+            }
+
+            // 4. Adres
+            const adres = document.getElementById('adres');
+            const hataAdres = document.getElementById('hata-adres');
+            if (!adres.value.trim() || adres.value.trim().length < 10) {
+                hataAdres.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataAdres.classList.add('hidden');
+            }
+
+            // 5. Kart İsim
+            const hataKartAd = document.getElementById('hata-kart-ad');
+            if (!kartAdInput.value.trim()) {
+                hataKartAd.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataKartAd.classList.add('hidden');
+            }
+
+            // 6. Kart No (16 hane rakam)
+            const hataKartNo = document.getElementById('hata-kart-no');
+            const rawKartNo = kartNoInput.value.replace(/\s+/g, '');
+            if (rawKartNo.length !== 16 || !/^\d{16}$/.test(rawKartNo)) {
+                hataKartNo.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataKartNo.classList.add('hidden');
+            }
+
+            // 7. Kart SKT (AA/YY ve geçerli ay)
+            const hataKartSkt = document.getElementById('hata-kart-skt');
+            const sktVal = kartSktInput.value.trim();
+            const sktRegex = /^(0[1-9]|1[0-2])\/?([2-9][0-9])$/;
+            if (!sktRegex.test(sktVal)) {
+                hataKartSkt.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataKartSkt.classList.add('hidden');
+            }
+
+            // 8. Kart CVV
+            const hataKartCvv = document.getElementById('hata-kart-cvv');
+            if (kartCvvInput.value.length !== 3) {
+                hataKartCvv.classList.remove('hidden');
+                gecerli = false;
+            } else {
+                hataKartCvv.classList.add('hidden');
+            }
+
+            if (!gecerli) {
+                toastGoster("Lütfen formdaki eksik veya hatalı alanları düzeltiniz.", "hata");
+                return;
+            }
+
+            // Sipariş Başarılı: Fişi Doldur ve Sepeti Temizle
+            const rastgeleSiparisNo = `#SP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('fis-siparis-no').textContent = rastgeleSiparisNo;
+            document.getElementById('fis-alici').textContent = adSoyad.value.trim();
+            document.getElementById('fis-sehir').textContent = `${ilce.value.trim()} / ${il.value.trim()}`;
+            document.getElementById('fis-toplam').textContent = formatTL(sonHesaplananToplam);
+
+            // Sepeti Temizle
+            sepetiTemizle();
+            sessionStorage.removeItem('carrylab_kupon');
+
+            // Onay Modalını Göster
+            document.getElementById('onay-modal').classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ozetiHesapla();
+        });
+    </script>
+</body>
+</html>

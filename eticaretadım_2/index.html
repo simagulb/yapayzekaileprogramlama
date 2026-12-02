@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarryLab - Modern Çanta ve Seyahat Ekipmanları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBrand: '#0f2d24',
+                        emeraldDark: '#081a14',
+                        copperBrand: '#d97736',
+                        copperLight: '#e6955c',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-emeraldDark/95 backdrop-blur border-b border-emerald-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-copperBrand flex items-center justify-center text-white shadow-lg shadow-copperBrand/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-briefcase text-xl"></i>
+                </div>
+                <span class="text-2xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="text-copperBrand transition">Ana Sayfa</a>
+                <a href="index.html#katalog" class="text-gray-300 hover:text-copperBrand transition">Katalog</a>
+                <a href="contact.html" class="text-gray-300 hover:text-copperBrand transition">İletişim & SSS</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="cart.html" class="relative p-2.5 rounded-xl bg-emeraldBrand border border-emerald-800 text-gray-200 hover:text-copperBrand transition flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="hidden sm:inline text-sm font-semibold">Sepetim</span>
+                    <span id="sepet-sayac" class="absolute -top-2 -right-2 bg-copperBrand text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- İÇERİK -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-b from-emeraldDark to-gray-950 py-20 px-4 border-b border-emerald-900/30">
+            <div class="max-w-7xl mx-auto text-center">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-copperBrand/10 text-copperBrand font-semibold text-sm mb-4 border border-copperBrand/20">
+                    Dayanıklılığın ve Estetiğin Buluşma Noktası
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6">
+                    Yolculuğunuz İçin <span class="text-copperBrand">Mükemmel Ekipman</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-gray-400 text-lg mb-8">
+                    Modern şehir gezginleri, profesyoneller ve macera tutkunları için tasarlanmış yüksek kaliteli çanta ve seyahat aksesuarları.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#katalog" class="px-8 py-3.5 rounded-xl bg-copperBrand text-white font-bold hover:bg-copperLight transition shadow-lg shadow-copperBrand/25">
+                        Alışverişe Başla
+                    </a>
+                    <a href="contact.html" class="px-8 py-3.5 rounded-xl bg-emeraldBrand border border-emerald-800 text-gray-200 font-semibold hover:border-copperBrand transition">
+                        Bize Ulaşın
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Bölümü -->
+        <div id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Arama ve Filtreleme Araçları -->
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between mb-10 bg-emeraldDark/60 p-4 rounded-2xl border border-emerald-900/40 backdrop-blur">
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="arama-input" placeholder="Ürün veya özellik ara..." 
+                        class="w-full bg-gray-900 border border-emerald-900 rounded-xl pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-copperBrand transition">
+                </div>
+                
+                <div id="kategori-butonlari" class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button data-kategori="Tümü" class="kategori-btn px-4 py-2 rounded-xl text-sm font-semibold bg-copperBrand text-white transition shadow">
+                        Tümü
+                    </button>
+                    <!-- Dinamik Kategori Butonları Buraya Gelecek -->
+                </div>
+            </div>
+
+            <!-- Ürün Listesi Grid -->
+            <div id="urun-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ürün Kartları JS ile doldurulacak -->
+            </div>
+            
+            <!-- Sonuç Bulunamadı Mesajı -->
+            <div id="bos-mesaj" class="hidden text-center py-20">
+                <i class="fa-solid fa-box-open text-5xl text-gray-600 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-300">Aradığınız kriterlere uygun ürün bulunamadı.</h3>
+                <p class="text-gray-500 mt-2">Lütfen farklı bir arama terimi veya kategori seçiniz.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="bg-emeraldDark border-t border-emerald-900/50 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-copperBrand flex items-center justify-center text-white">
+                        <i class="fa-solid fa-briefcase text-sm"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-white">CARRY<span class="text-copperBrand">LAB</span></span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Dayanıklı, modern ve fonksiyonel çanta tasarımlarıyla hayatınızı kolaylaştırıyoruz.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Hızlı Bağlantılar</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-copperBrand transition">Ana Sayfa</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Ürün Kataloğu</a></li>
+                    <li><a href="contact.html" class="hover:text-copperBrand transition">İletişim</a></li>
+                    <li><a href="contact.html#sss" class="hover:text-copperBrand transition">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Kategoriler</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Sırt Çantaları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Ekipmanları</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Günlük Çantalar</a></li>
+                    <li><a href="index.html#katalog" class="hover:text-copperBrand transition">Seyahat Aksesuarları</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Bülten</h4>
+                <p class="text-gray-400 text-sm mb-4">Yeni ürünler ve kampanyalardan haberdar olun.</p>
+                <form onsubmit="event.preventDefault(); alert('Bültene başarıyla kaydoldunuz!');" class="flex gap-2">
+                    <input type="email" placeholder="E-posta adresiniz" required class="bg-gray-900 border border-emerald-900 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-copperBrand w-full">
+                    <button type="submit" class="bg-copperBrand text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-copperLight transition">Kayıt</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-t border-emerald-900/30 py-6 text-center text-xs text-gray-500">
+            &copy; 2025 CarryLab Mağazacılık A.Ş. Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <!-- JS Mantığı -->
+    <script>
+        let tumUrunler = [];
+        let aktifKategori = 'Tümü';
+async function veriGetir() {
+            try {
+                const response = await fetch('products.json');
+                tumUrunler = await response.json();
+                kategorileriOlustur();
+                urunleriListele(tumUrunler);
+            } catch (error) {
+                console.error("Ürünler yüklenirken hata oluştu:", error);
+            }
+        }
+
+        function kategorileriOlustur() {
+            const kategorilerSet = new Set(tumUrunler.map(u => u.kategori));
+            const container = document.getElementById('kategori-butonlari');
+            
+            kategorilerSet.forEach(kat => {
+                const btn = document.createElement('button');
+                btn.className = 'kategori-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emeraldBrand border border-emerald-800 text-gray-300 hover:border-copperBrand hover:text-white transition';
+                btn.dataset.kategori = kat;
+                btn.textContent = kat;
+                btn.onclick = () => kategoriSec(kat);
+                container.appendChild(btn);
+            });
+        }
+
+        function kategoriSec(kat) {
+            aktifKategori = kat;
+            document.querySelectorAll('.kategori-btn').forEach(b => {
+                if(b.dataset.kategori === kat) {
+                    b.className = 'kategori-btn px-4 py-2 rounded-xl text-sm font-semibold bg-copperBrand text-white transition shadow';
+                } else {
+                    b.className = 'kategori-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emeraldBrand border border-emerald-800 text-gray-300 hover:border-copperBrand hover:text-white transition';
+                }
+            });
+            filtreleVeGoster();
+        }
+
+        function filtreleVeGoster() {
+            const aramaMetni = document.getElementById('arama-input').value.toLowerCase();
+            
+            const filtrelenmis = tumUrunler.filter(urun => {
+                const kategoriUyum = (aktifKategori === 'Tümü' || urun.kategori === aktifKategori);
+                const aramaUyum = urun.ad.toLowerCase().includes(aramaMetni) || 
+                                  urun.kisa_aciklama.toLowerCase().includes(aramaMetni) ||
+                                  urun.ozellikler.some(o => o.toLowerCase().includes(aramaMetni));
+                return kategoriUyum && aramaUyum;
+            });
+
+            urunleriListele(filtrelenmis);
+        }
+
+        function urunleriListele(liste) {
+            const grid = document.getElementById('urun-grid');
+            const bosMesaj = document.getElementById('bos-mesaj');
+            grid.innerHTML = '';
+
+            if (liste.length === 0) {
+                bosMesaj.classList.remove('hidden');
+                return;
+            } else {
+                bosMesaj.classList.add('hidden');
+            }
+
+            liste.forEach(urun => {
+                const indirimYuzdesi = Math.round(((urun.eski_fiyat - urun.fiyat) / urun.eski_fiyat) * 100);
+                
+                const kart = document.createElement('div');
+                kart.className = 'bg-emeraldDark/80 border border-emerald-900/60 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-copperBrand/50 transition group';
+                
+                kart.innerHTML = `
+                    <div class="relative overflow-hidden bg-gray-900 aspect-[4/3]">
+                        <img src="${urun.gorsel}" alt="${urun.ad}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 left-3 flex flex-col gap-1">
+                            <span class="bg-copperBrand text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">%${indirimYuzdesi} İndirim</span>
+                            ${urun.stok < 5 ? `<span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">Son ${urun.stok} ürün!</span>` : ''}
+                        </div>
+                        <div class="absolute top-3 right-3 bg-gray-950/80 backdrop-blur px-2 py-1 rounded-lg text-xs font-semibold text-amber-400 flex items-center gap-1">
+                            <i class="fa-solid fa-star"></i> ${urun.puan}
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-copperBrand uppercase tracking-wider">${urun.kategori}</span>
+                            <h3 class="text-lg font-bold text-white mt-1 group-hover:text-copperBrand transition">${urun.ad}</h3>
+                            <p class="text-gray-400 text-sm mt-2 line-clamp-2">${urun.kisa_aciklama}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-emerald-900/40 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-gray-500 line-through">₺${urun.eski_fiyat}</span>
+                                <div class="text-xl font-black text-white">₺${urun.fiyat}</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="product.html?id=${urun.id}" class="p-2.5 rounded-xl bg-emeraldBrand border border-emerald-800 text-gray-200 hover:text-copperBrand transition" title="Detaylar">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <button onclick="sepeteEkle(${urun.id})" class="px-4 py-2.5 rounded-xl bg-copperBrand text-white font-bold hover:bg-copperLight transition flex items-center gap-2 text-sm shadow">
+                                    <i class="fa-solid fa-cart-plus"></i> Ekle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(kart);
+            });
+        }
+
+        function sepeteEkle(id) {
+            sepetSayisi++;
+// Küçük animasyon bildirimi
+            const sayac = document.getElementById('sepet-sayac');
+            sayac.classList.add('scale-125');
+            setTimeout(() => sayac.classList.remove('scale-125'), 200);
+        }
+
+        document.getElementById('arama-input').addEventListener('input', filtreleVeGoster);
+
+        window.onload = veriGetir;
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
